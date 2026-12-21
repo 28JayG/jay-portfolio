@@ -286,6 +286,34 @@ const R3Landscape = () => {
   );
 };
 
+const PaperPilotPipeline = () => {
+  return (
+    <div className="grid gap-4">
+      <Frame label="Ingest · once per PDF">
+        <Pipeline
+          steps={[
+            { title: "Upload PDF", sub: "Library page · status polled" },
+            { title: "Split into chunks", sub: "page numbers kept for citations" },
+            { title: "Embed locally", sub: "BAAI/bge-small-en-v1.5", tone: "accent" },
+            { title: "Postgres 16", sub: "pgvector HNSW index + full-text tsvector", tone: "muted" },
+          ]}
+        />
+      </Frame>
+      <Frame label="Ask · per question">
+        <Pipeline
+          steps={[
+            { title: "Question", sub: "chat page" },
+            { title: "Hybrid retrieval", sub: "dense vectors + Postgres full-text", tone: "accent" },
+            { title: "Reciprocal Rank Fusion", sub: "merge the two rankings" },
+            { title: "LLM provider", sub: "Ollama (default) or Claude", tone: "muted" },
+            { title: "SSE stream", sub: "answer with [n] citations → sources panel", tone: "accent" },
+          ]}
+        />
+      </Frame>
+    </div>
+  );
+};
+
 const R3Ledger = () => {
   return (
     <Pipeline
@@ -311,6 +339,7 @@ const registry: Record<DiagramId, () => ReactNode> = {
   "copilot-flow": CopilotFlow,
   "r3-landscape": R3Landscape,
   "r3-ledger": R3Ledger,
+  "paperpilot-pipeline": PaperPilotPipeline,
 };
 
 export const Diagram = ({ id, caption }: { id: DiagramId; caption: string }) => {

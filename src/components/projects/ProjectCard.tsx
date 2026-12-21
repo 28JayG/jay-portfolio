@@ -1,8 +1,9 @@
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight, CodeXml, Lock } from "lucide-react";
 import Link from "next/link";
 import { TagList } from "@/components/ui/Tag";
 import type { Project } from "@/data/types";
 import { cn, pad } from "@/lib/utils";
+import { ProjectScreenshot } from "./ProjectScreenshot";
 import { BuildStatus, EmsSchematic, SuiteGlyph } from "./ProjectVisuals";
 
 /** Only work-in-progress is badged — no unverified "live"/"shipped" claims. */
@@ -67,6 +68,51 @@ const Confidential = ({ note }: { note: string }) => {
   );
 };
 
+/**
+ * External links (e.g. source code). Raised above the card's stretched link so they
+ * stay separately clickable and get their own tab stop.
+ */
+const CardLinks = ({ links }: { links: NonNullable<Project["links"]> }) => {
+  return (
+    <ul className="relative z-10 flex flex-wrap gap-3">
+      {links.map((link) => (
+        <li key={link.href}>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label-mono inline-flex h-9 items-center gap-2 rounded-sm border border-line px-3 text-[0.6875rem] text-muted transition-colors hover:border-fg hover:text-fg"
+          >
+            <CodeXml size={14} strokeWidth={1.75} aria-hidden />
+            {link.label}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+type Visual = NonNullable<Project["visual"]>;
+
+/** The project's own visual, falling back to a build-status list for work in progress. */
+export const visualFor = (project: Project): Visual =>
+  project.visual ?? (project.status === "in-development" ? "status" : "suite");
+
+/** The illustration for a card, picked from the project's data. */
+const CardVisual = ({ project, visual, sizes }: { project: Project; visual: Visual; sizes?: string }) => {
+  switch (visual) {
+    case "status":
+      return <BuildStatus items={project.highlights} />;
+    case "schematic":
+      return <EmsSchematic />;
+    case "screenshot":
+      return project.screenshot ? <ProjectScreenshot shot={project.screenshot} sizes={sizes} /> : null;
+    case "suite":
+      return <SuiteGlyph />;
+  }
+};
+
 const cardShell =
   "group relative flex h-full flex-col rounded-md border border-line bg-surface transition-colors duration-300 hover:border-muted/60 has-[a:focus-visible]:border-accent";
 
@@ -91,12 +137,17 @@ export const FeaturedProjectCard = ({ project, index }: { project: Project; inde
         <div className="mt-auto flex flex-col gap-5 pt-2">
           <TagList items={project.tech} />
           {project.confidentiality ? <Confidential note={project.confidentiality} /> : null}
-          <Cta label={project.cta} />
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Cta label={project.cta} />
+            {project.links?.length ? <CardLinks links={project.links} /> : null}
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-line p-4 sm:p-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-8">
-        <EmsSchematic />
+      <div className="flex items-center border-t border-line p-4 sm:p-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-8">
+        <div className="w-full">
+          <CardVisual project={project} visual={visualFor(project)} sizes="(min-width: 1024px) 40vw, 100vw" />
+        </div>
       </div>
     </article>
   );
@@ -110,7 +161,7 @@ export const ProjectCard = ({
 }: {
   project: Project;
   index: number;
-  visual: "status" | "suite";
+  visual: Visual;
 }) => {
   return (
     <article
@@ -124,9 +175,9 @@ export const ProjectCard = ({
       <CardTitle project={project} size="md" />
       <p className="leading-relaxed text-muted">{project.summary}</p>
 
-      {visual === "status" ? <BuildStatus items={project.highlights} /> : <SuiteGlyph />}
+      <CardVisual project={project} visual={visual} />
 
-      {visual === "suite" ? (
+      {visual !== "status" ? (
         <ul className="flex flex-wrap gap-x-5 gap-y-2">
           {project.highlights.map((h) => (
             <li key={h} className="flex gap-2 text-sm text-fg/90">
@@ -140,7 +191,10 @@ export const ProjectCard = ({
       <div className="mt-auto flex flex-col gap-5 pt-2">
         <TagList items={project.tech} />
         {project.confidentiality ? <Confidential note={project.confidentiality} /> : null}
-        <Cta label={project.cta} />
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <Cta label={project.cta} />
+          {project.links?.length ? <CardLinks links={project.links} /> : null}
+        </div>
       </div>
     </article>
   );

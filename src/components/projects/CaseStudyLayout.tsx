@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowUpRight, Lock } from "lucide-react";
 import Link from "next/link";
+import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import type { CaseStudy, Project } from "@/data/types";
 import { pad } from "@/lib/utils";
@@ -60,6 +61,20 @@ export const CaseStudyLayout = ({
                 <Lock size={13} strokeWidth={1.75} aria-hidden className="mt-0.5 shrink-0 text-accent" />
                 {project.confidentiality}
               </p>
+            ) : null}
+            {project.links?.length ? (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.links.map((link) => (
+                  <Button
+                    key={link.href}
+                    href={link.href}
+                    variant="secondary"
+                    icon={<ArrowUpRight size={16} strokeWidth={1.75} />}
+                  >
+                    {link.label}
+                  </Button>
+                ))}
+              </div>
             ) : null}
           </div>
 

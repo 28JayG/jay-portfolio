@@ -36,7 +36,7 @@ const jetbrainsMono = localFont({
   preload: false,
 });
 
-const description = `${site.name} is a ${site.title.toLowerCase()} who leans frontend — React, Next.js and TypeScript — and owns features from the problem to production. ${site.positioning}`;
+const description = `${site.name} is a ${site.title.toLowerCase()} who builds with AI: React, Next.js and TypeScript frontends, LLM-powered features and RAG, owning each from the problem to production. ${site.positioning}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

@@ -3,6 +3,7 @@ import { Terminal } from "@/components/ui/Terminal";
 import type { Block } from "@/data/types";
 import { cn, pad } from "@/lib/utils";
 import { Diagram } from "./Diagrams";
+import { ProjectScreenshot } from "./ProjectScreenshot";
 
 const Callout = ({ tone, title, text }: Extract<Block, { type: "callout" }>) => {
   const Icon = tone === "nda" ? Lock : tone === "placeholder" ? PenLine : FileCode2;
@@ -62,6 +63,15 @@ const BlockView = ({ block, headingLevel }: { block: Block; headingLevel: 3 | 4 
           </Terminal>
           {block.caption ? <p className="mt-2 font-mono text-xs text-muted">{block.caption}</p> : null}
         </div>
+      );
+
+    case "image":
+      return (
+        <ProjectScreenshot
+          shot={{ src: block.src, alt: block.alt, width: block.width, height: block.height }}
+          caption={block.caption}
+          sizes="(min-width: 1024px) 66vw, 100vw"
+        />
       );
 
     case "diagram":

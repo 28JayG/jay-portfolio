@@ -1,4 +1,4 @@
-import { FeaturedProjectCard, ProjectCard } from "@/components/projects/ProjectCard";
+import { FeaturedProjectCard, ProjectCard, visualFor } from "@/components/projects/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { projects } from "@/data/projects";
@@ -33,7 +33,7 @@ export const SelectedWork = () => {
                 <ProjectCard
                   project={project}
                   index={i + 1}
-                  visual={project.status === "in-development" ? "status" : "suite"}
+                  visual={visualFor(project)}
                 />
               </Reveal>
             ))}

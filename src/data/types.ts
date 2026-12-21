@@ -39,7 +39,17 @@ export type Project = {
   highlights: string[];
   cta: string;
   featured?: boolean;
+  /** Kept in the data but left off the site (homepage, routes, sitemap). Flip to show again. */
+  hidden?: boolean;
+  /** External links shown on the card and case study, e.g. source code. */
+  links?: { label: string; href: string }[];
+  /** Card illustration. Defaults to "status" for work in progress, otherwise "suite". */
+  visual?: "status" | "suite" | "screenshot" | "schematic";
+  /** Used when `visual` is "screenshot". Files live under /public/assets/projects. */
+  screenshot?: Screenshot;
 };
+
+export type Screenshot = { src: string; alt: string; width: number; height: number };
 
 export type ExperienceEntry = {
   role: string;
@@ -76,7 +86,8 @@ export type DiagramId =
   | "ems-config"
   | "copilot-flow"
   | "r3-landscape"
-  | "r3-ledger";
+  | "r3-ledger"
+  | "paperpilot-pipeline";
 
 export type Block =
   | { type: "p"; text: string }
@@ -84,6 +95,7 @@ export type Block =
   /** `placeholder` renders a dashed "content needed" slot; `nda` explains what was generalised. */
   | { type: "callout"; tone: "note" | "nda" | "placeholder"; title?: string; text: string }
   | { type: "code"; file: string; code: string; caption?: string }
+  | ({ type: "image"; caption: string } & Screenshot)
   | { type: "diagram"; id: DiagramId; caption: string }
   | { type: "cards"; items: { title: string; text: string }[] }
   | {

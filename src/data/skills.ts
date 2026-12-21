@@ -17,6 +17,9 @@ export const coreExpertise = [
   "Performance",
   "Data-heavy UIs",
   "Config-driven UI",
+  "LLM-powered features",
+  "Retrieval-augmented generation (RAG)",
+  "Python / FastAPI",
   "Node.js / NestJS",
   "PostgreSQL / MySQL",
 ];

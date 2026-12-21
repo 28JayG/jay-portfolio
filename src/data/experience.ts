@@ -46,7 +46,7 @@ export const interests = {
     "Frontend architecture",
     "Performance",
     "Developer experience",
-    "AI-powered productivity tools",
+    "Applied AI: RAG and LLM features",
   ],
   personal: ["Books", "Travel", "Gaming", "Fitness"],
 };

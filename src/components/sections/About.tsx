@@ -60,7 +60,10 @@ export const About = () => {
               </p>
               <p>
                 Most of my work has been where the interface is the hard part: permission-heavy
-                enterprise tools, data-dense screens and healthcare workflows. I&apos;ve led a small
+                enterprise tools, data-dense screens and healthcare workflows. More and more of it is{" "}
+                <span className="text-fg">AI</span>: LLM-generated clinical notes behind a single
+                provider layer, and a retrieval-augmented assistant that answers with citations you can
+                check. I&apos;ve led a small
                 frontend team and been the only engineer on a client product. Both taught me that the
                 most useful thing an engineer brings is{" "}
                 <span className="text-fg">judgment about what to build</span>, not just how.

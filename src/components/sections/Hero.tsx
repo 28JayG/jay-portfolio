@@ -6,7 +6,7 @@ import { HeroHeadline } from "./HeroHeadline";
 
 const spec = [
   { key: "Experience", value: `${site.yearsExperience} years shipping` },
-  { key: "Role", value: "Product engineer" },
+  { key: "Role", value: "Product engineer · AI" },
   { key: "Strength", value: "Frontend · React / Next.js" },
   { key: "Location", value: `Based in ${site.location}` },
 ];
@@ -45,7 +45,7 @@ export const Hero = () => {
                 text={site.statement}
                 phrases={[
                   "product engineer",
-                  "leans frontend",
+                  "builds with AI",
                   "from the problem to production",
                   "easy to change",
                 ]}

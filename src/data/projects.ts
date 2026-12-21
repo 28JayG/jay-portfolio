@@ -1,10 +1,36 @@
 import type { Project } from "./types";
 
 /**
- * Selected work. Order here is display order on the homepage.
- * Detailed case-study content is added per project in phase 2.
+ * Every project, including hidden ones. Order here is display order on the homepage.
+ * Read `projects` (visible only) everywhere else.
  */
-export const projects: Project[] = [
+export const allProjects: Project[] = [
+  {
+    slug: "paperpilot",
+    title: "PaperPilot",
+    shortTitle: "PaperPilot",
+    category: "AI · RAG · Full-stack",
+    status: "active",
+    summary:
+      "A literature-review assistant built on retrieval-augmented generation. Upload research PDFs, ask questions across all of them, and get streamed, grounded answers with inline citations to the exact paper and page, plus a side panel showing the quoted source.",
+    tech: ["Python", "FastAPI", "Postgres + pgvector", "Next.js", "TypeScript", "Tailwind CSS"],
+    highlights: [
+      "Hybrid search: vectors + full-text, fused with RRF",
+      "Streamed answers with inline [n] citations",
+      "Click a citation to see the quoted source",
+      "Runs locally and free by default",
+    ],
+    cta: "Explore project",
+    featured: true,
+    links: [{ label: "Source on GitHub", href: "https://github.com/28JayG/paperpilot" }],
+    visual: "screenshot",
+    screenshot: {
+      src: "/assets/projects/paperpilot/chat-cited-answer.jpg",
+      alt: "PaperPilot chat answering a question about self-attention with an inline [1] citation, and a Sources panel showing the cited paper, its page range and the quoted passage.",
+      width: 1024,
+      height: 768,
+    },
+  },
   {
     slug: "election-management-system",
     title: "Election Management System",
@@ -25,7 +51,7 @@ export const projects: Project[] = [
       "Keycloak authentication and authorization",
     ],
     cta: "Explore case study",
-    featured: true,
+    visual: "schematic",
   },
   {
     slug: "ai-timesheet-copilot",
@@ -43,6 +69,8 @@ export const projects: Project[] = [
       "Office productivity workflow integration",
     ],
     cta: "Explore project",
+    // Hidden for now; may return later. Its case study data stays in case-studies/copilot.ts.
+    hidden: true,
   },
   {
     slug: "r3-recovery-platform",
@@ -64,6 +92,9 @@ export const projects: Project[] = [
     cta: "Explore project",
   },
 ];
+
+/** Projects shown on the site. Hidden ones get no card, no route and no sitemap entry. */
+export const projects: Project[] = allProjects.filter((p) => !p.hidden);
 
 export const getProject = (slug: string): Project | undefined => {
   return projects.find((p) => p.slug === slug);
