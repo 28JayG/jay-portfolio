@@ -59,13 +59,13 @@ export const Hero = () => {
               <Button href="/#contact" variant="secondary" icon={<ArrowUpRight size={16} strokeWidth={1.75} />}>
                 Get in touch
               </Button>
-              {site.resumePath ? (
-                <Button href={site.resumePath} download variant="secondary" icon={<Download size={16} strokeWidth={1.75} />}>
-                  Download resume
+              {site.cvPath ? (
+                <Button href={site.cvPath} download variant="secondary" icon={<Download size={16} strokeWidth={1.75} />}>
+                  Download CV
                 </Button>
               ) : (
-                <DisabledButton note="Resume link not configured yet" icon={<Download size={16} strokeWidth={1.75} />}>
-                  Download resume
+                <DisabledButton note="CV link not configured yet" icon={<Download size={16} strokeWidth={1.75} />}>
+                  Download CV
                 </DisabledButton>
               )}
             </div>

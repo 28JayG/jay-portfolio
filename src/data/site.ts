@@ -22,7 +22,8 @@ export const site: SiteConfig = {
     label: "Open to new roles",
   },
   email: "jaygandhi.32@outlook.com",
-  resumePath: "/resume/Jay_Gandhi_Resume.pdf",
+  // Downloads as cv_jay_gandhi.pdf (the browser keeps the file name from the URL).
+  cvPath: "/cv_jay_gandhi.pdf",
   socials: {
     linkedin: {
       label: "LinkedIn",

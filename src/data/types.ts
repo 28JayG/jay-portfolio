@@ -19,8 +19,8 @@ export type SiteConfig = {
   availability: { open: boolean; label: string };
   /** Leave as `null` until a real address is supplied — no mailto is rendered. */
   email: string | null;
-  /** Public path under /public (e.g. "/resume/jay-gandhi.pdf"). `null` disables download. */
-  resumePath: string | null;
+  /** CV download: a public path under /public (e.g. "/cv_jay_gandhi.pdf"). `null` disables it. */
+  cvPath: string | null;
   socials: { linkedin: ExternalLink; github: ExternalLink };
 };
 

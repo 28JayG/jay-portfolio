@@ -18,8 +18,8 @@ yarn tsc --noEmit
 | What | Where |
 | --- | --- |
 | Site URL (canonical, sitemap, robots, OG image URLs) | `NEXT_PUBLIC_SITE_URL` env var, e.g. `https://example.com`. Falls back to `http://localhost:3000`. |
-| Email, resume path, availability pill, socials | `src/data/site.ts` |
-| Resume PDF | `public/resume/Jay_Gandhi_Resume.pdf` (path set in `site.ts`; `null` hides the download) |
+| Email, CV path, availability pill, socials | `src/data/site.ts` |
+| CV PDF | `public/cv_jay_gandhi.pdf`, downloaded under that name (`cvPath` in `site.ts`; `null` hides the download) |
 
 ## Where content lives
 

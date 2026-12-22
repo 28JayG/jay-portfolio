@@ -34,9 +34,9 @@ const buildRows = (): Row[] => {
       href: site.socials.github.href,
       external: true,
     },
-    site.resumePath
-      ? { key: "resume", label: "Resume", value: "Download PDF", href: site.resumePath, download: true }
-      : { key: "resume", label: "Resume", value: "Available on request", href: null },
+    site.cvPath
+      ? { key: "cv", label: "CV", value: "Download PDF", href: site.cvPath, download: true }
+      : { key: "cv", label: "CV", value: "Available on request", href: null },
   ];
 };
 
