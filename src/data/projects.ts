@@ -17,7 +17,7 @@ export const allProjects: Project[] = [
     highlights: [
       "Hybrid search: vectors + full-text, fused with RRF",
       "Streamed answers with inline [n] citations",
-      "Click a citation to see the quoted source",
+      "Tested: CI, Playwright E2E, retrieval eval",
       "Runs locally and free by default",
     ],
     cta: "Explore project",

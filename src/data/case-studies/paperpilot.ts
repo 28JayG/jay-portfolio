@@ -234,6 +234,16 @@ export const paperpilot: CaseStudy = {
               why: "Answers flow one way, server to browser, over plain HTTP; SSE is the simplest fit.",
               tradeoff: "No messages from the client mid-stream; a new question is a new request.",
             },
+            {
+              decision: "480-token chunks, not larger",
+              why: "The embedding model reads at most 512 tokens; bigger chunks would be silently truncated when embedded, so search would miss text the answer later cites. The config refuses settings that would truncate.",
+              tradeoff: "Smaller chunks mean more of them per paper; longer chunks need a long-context embedding model and a migration.",
+            },
+            {
+              decision: "Background tasks instead of a job queue for ingestion",
+              why: "Zero extra infrastructure; papers still stuck in processing are marked failed on startup.",
+              tradeoff: "Work is lost if the process dies mid-ingest. A queue plus object storage is the documented next step.",
+            },
           ],
         },
       ],
@@ -246,10 +256,22 @@ export const paperpilot: CaseStudy = {
           type: "list",
           items: [
             "Typed throughout: mypy in strict mode and ruff on the backend, TypeScript on the frontend.",
-            "149 pytest tests, including integration tests against a separate Postgres test database and tests that load the real embedding model.",
-            "Database schema managed with SQLAlchemy 2 and Alembic migrations.",
-            "docker-compose runs Postgres with pgvector, or the whole stack.",
+            "152 pytest tests, including integration tests against a separate Postgres test database and tests that load the real embedding model.",
+            "GitHub Actions CI on every push and pull request: backend lint, types and unit + integration tests against a pgvector service; web lint, types and build.",
+            "A Playwright end-to-end test drives the real stack (upload a PDF, wait for processing, ask, assert a clickable cited source) using a deterministic stub LLM provider. It runs locally; CI skips it to avoid downloading the embedding model.",
+            "Database schema managed with SQLAlchemy 2 and Alembic migrations; docker-compose runs Postgres with pgvector, or the whole stack.",
+            "MIT licensed, with contributor docs and written deployment notes (web on Vercel, API and database on Render or Fly.io).",
           ],
+        },
+        {
+          type: "p",
+          text: "Retrieval quality is measured, not guessed. An evaluation script ingests a small fixed corpus into its own database and scores whether search surfaces the paper that answers each question: hit rate (is the right paper in the top k?) and mean reciprocal rank (how high does it rank?).",
+        },
+        {
+          type: "callout",
+          tone: "note",
+          title: "Current eval result",
+          text: "On the built-in corpus (10 questions over 3 short papers), 90% hit rate at top-1, 100% at top-3, MRR 0.95. The corpus is small, so top-1 is the meaningful number: at top-3 the retriever barely has to choose.",
         },
       ],
     },
@@ -259,12 +281,32 @@ export const paperpilot: CaseStudy = {
       blocks: [
         {
           type: "p",
-          text: "A working end-to-end proof of concept: upload papers, ask questions across them, and check every claim against its source. The code is open source on GitHub.",
+          text: "A complete, open-source application: upload papers, ask questions across them, and check every claim against its source, with CI, an end-to-end test and a retrieval evaluation behind it.",
         },
         {
-          type: "callout",
-          tone: "placeholder",
-          text: "[Add: what you learned building it — e.g. from LEARNING.md — and what you'd build next.]",
+          type: "cards",
+          items: [
+            {
+              title: "Measure retrieval, not vibes",
+              text: "An answer can only be as good as the chunks it's given. A fixed eval turns changes to chunking or search into a number, as long as it's reported at a k where the retriever actually has to choose.",
+            },
+            {
+              title: "Model limits shape the design",
+              text: "The embedding model's 512-token window set the chunk size, and the config now refuses settings that would silently truncate text.",
+            },
+            {
+              title: "Determinism makes tests possible",
+              text: "Real LLM output varies. A stub provider behind the same interface gives the end-to-end test a stable answer, including a citation split across streamed pieces.",
+            },
+            {
+              title: "Isolate every environment",
+              text: "Tests, eval and E2E each use their own freshly migrated database, so runs are reproducible and never touch the dev library.",
+            },
+          ],
+        },
+        {
+          type: "p",
+          text: "Next steps already identified: run the end-to-end test in CI by caching the model download, and move ingestion to a job queue with stored PDFs so work survives a restart.",
         },
       ],
     },
@@ -274,6 +316,7 @@ export const paperpilot: CaseStudy = {
     { group: "Search", items: ["Postgres 16", "pgvector (HNSW)", "Postgres full-text", "Reciprocal Rank Fusion"] },
     { group: "AI", items: ["sentence-transformers (bge-small)", "Ollama (llama3.2)", "Claude (optional)"] },
     { group: "Frontend", items: ["Next.js (App Router)", "TypeScript", "Tailwind CSS", "Server-Sent Events"] },
-    { group: "Quality", items: ["pytest", "mypy (strict)", "ruff", "docker-compose"] },
+    { group: "Quality", items: ["pytest", "Playwright", "GitHub Actions CI", "Retrieval eval (hit rate, MRR)", "mypy (strict)", "ruff"] },
+    { group: "Delivery", items: ["docker-compose", "Alembic migrations", "MIT license"] },
   ],
 };
